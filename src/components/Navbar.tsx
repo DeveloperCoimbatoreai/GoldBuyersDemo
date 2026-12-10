@@ -3,9 +3,9 @@ import { Menu, Phone, X } from 'lucide-react'
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Collections', href: '#collections' },
-  { label: 'Craftsmanship', href: '#craftsmanship' },
+  { label: 'Services', href: '#services' },
+  { label: 'What We Buy', href: '#what-we-buy' },
+  { label: 'How It Works', href: '#how-it-works' },
   { label: 'Contact', href: '#contact' },
 ]
 

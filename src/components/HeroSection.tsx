@@ -22,20 +22,20 @@ function supportsWebGL(): boolean {
 
 const SCROLL_SCENES = [
   {
-    title: 'Sculpted in Pure Radiance',
-    caption: 'Suspended in warm studio light, every link reflects generations of goldsmithing poise.',
+    title: 'Certified XRF Testing',
+    caption: 'State-of-the-art XRF machines for accurate, non-destructive gold and silver purity testing.',
   },
   {
-    title: 'Fluid Collar Architecture',
-    caption: 'Hand-aligned gold links drape naturally along the neckline with effortless balance.',
+    title: 'Precision Digital Weighing',
+    caption: 'Government-certified digital scales ensure exact weight measurement in your presence.',
   },
   {
-    title: 'Intricate Filigree & Setting',
-    caption: 'A lotus-inspired medallion framed in micro-granulation and deep crimson cabochon warmth.',
+    title: 'Best Market Rates',
+    caption: 'Transparent valuation based on live market rates with zero hidden charges or deductions.',
   },
   {
-    title: 'Lustre That Endures',
-    caption: 'Brushed antique recesses meet mirror-polished champagne gold highlights.',
+    title: 'Instant Payment',
+    caption: 'Receive immediate cash or bank transfer right after your gold or silver evaluation.',
   },
 ]
 
@@ -141,25 +141,24 @@ export function HeroSection() {
           >
             <div>
               <h1 className="font-serif text-[2.45rem] font-normal leading-[1.05] tracking-tight text-[#FFFDF7] sm:text-6xl lg:text-[4.5rem]">
-                Timeless Elegance.
+                Trusted Gold &amp; Silver
                 <span className="block italic font-normal text-[#E5C97B]">
-                  Crafted to Last Forever.
+                  Buying Services.
                 </span>
               </h1>
             </div>
 
             <div className="md:mt-6">
               <p className="max-w-md text-[13px] leading-relaxed text-[#F8F5EC]/80 sm:text-base">
-                Discover the beauty of fine gold jewellery, where timeless craftsmanship meets elegant design.
+                Sell your gold and silver jewellery, old ornaments, pledged items, or bullion coins at the best market rates with certified testing and instant payment.
               </p>
 
               <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-4 pointer-events-auto">
                 <a
-                  href="#collections"
+                  href="#services"
                   className="group inline-flex items-center justify-center gap-2 bg-[#C5A15A] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#171512] transition-colors duration-300 hover:bg-[#D4AF37] sm:gap-3 sm:px-7 sm:py-3.5 sm:text-xs sm:tracking-[0.2em]"
                 >
-                  <span>Explore</span>
-                  <span className="hidden sm:inline">Collection</span>
+                  <span>Our Services</span>
                   <ArrowDownRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5 sm:h-4 sm:w-4" />
                 </a>
                 <a
@@ -178,7 +177,7 @@ export function HeroSection() {
               <div className="max-w-md">
                 <p className="mb-2.5 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.28em] text-[#C5A15A]">
                   <span className="h-px w-6 bg-[#C5A15A]/70" />
-                  RJ GOLD Craft
+                  RJ GOLD Evaluation
                 </p>
                 <h2 className="font-serif text-3xl font-normal text-[#FFFDF7] sm:text-4xl">
                   {SCROLL_SCENES[activeScene].title}

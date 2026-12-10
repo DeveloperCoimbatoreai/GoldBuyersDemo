@@ -13,9 +13,9 @@ export function Footer() {
               </span>
             </a>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#F8F5EC]/65">
-              Fine gold jewellery in Coimbatore, Tamil Nadu. Timeless
-              craftsmanship and elegant designs created to be cherished across
-              generations.
+              Trusted gold and silver buying services in Coimbatore, Tamil Nadu.
+              Certified XRF purity testing, accurate weighing, transparent
+              market rates, and instant payment.
             </p>
           </div>
 
@@ -27,9 +27,9 @@ export function Footer() {
             <ul className="mt-5 space-y-3 text-sm">
               {[
                 { label: 'Home', href: '#home' },
-                { label: 'About Us', href: '#about' },
-                { label: 'Collections', href: '#collections' },
-                { label: 'Craftsmanship', href: '#craftsmanship' },
+                { label: 'Our Services', href: '#services' },
+                { label: 'What We Buy', href: '#what-we-buy' },
+                { label: 'How It Works', href: '#how-it-works' },
                 { label: 'Contact', href: '#contact' },
               ].map((link) => (
                 <li key={link.href}>
@@ -44,7 +44,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact & Social */}
+          {/* Contact & Social (Preserved Exactly) */}
           <div className="md:col-span-4">
             <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#C5A15A]">
               Contact
@@ -95,7 +95,7 @@ export function Footer() {
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#C5A15A]/15 pt-8 text-xs text-[#F8F5EC]/50 sm:flex-row">
           <p>&copy; {year} RJ GOLD, Coimbatore. All rights reserved.</p>
           <p className="tracking-wider uppercase text-[10px] text-[#C5A15A]/70">
-            Timeless Elegance &middot; Fine Gold Jewellery
+            Gold &amp; Silver Buying Services &middot; Coimbatore
           </p>
         </div>
       </div>
