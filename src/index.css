@@ -33,27 +33,27 @@
   }
 }
 
-/* Custom editorial container with 4-6% horizontal padding on desktop, 4% tablet, ~20px mobile */
+/* Full-bleed editorial container with minimal side margins so content fills the viewport */
 .rj-container {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1680px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 20px;
-  padding-right: 20px;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
 @media (min-width: 768px) {
   .rj-container {
-    padding-left: 4%;
-    padding-right: 4%;
+    padding-left: 2.5%;
+    padding-right: 2.5%;
   }
 }
 
 @media (min-width: 1280px) {
   .rj-container {
-    padding-left: 5%;
-    padding-right: 5%;
+    padding-left: 3%;
+    padding-right: 3%;
   }
 }
 

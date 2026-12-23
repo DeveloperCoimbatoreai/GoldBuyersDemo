@@ -1,91 +1,84 @@
-import { motion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
+import { useRef } from 'react'
+import { Crown, Gem, HeartHandshake, ShieldCheck } from 'lucide-react'
+import { useSectionScrollReveal } from '../hooks/useSectionScrollReveal'
+
+const PROMISE_CARDS = [
+  {
+    icon: Gem,
+    title: 'Gold & Covering Under One Roof',
+    description:
+      'Choose effortlessly between fine gold heirlooms and high-finish gold covering collections for every event.',
+  },
+  {
+    icon: Crown,
+    title: 'Bridal & Festive Styling',
+    description:
+      'Coordinated necklaces, harams, bangles, and jhumkas curated to complete traditional South Indian ensembles.',
+  },
+  {
+    icon: HeartHandshake,
+    title: 'Customer-First Experience',
+    description:
+      'Attentive, unhurried boutique service so you can select every ornament with complete confidence.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Trusted in Coimbatore',
+    description:
+      'Built on lasting relationships, transparent guidance, and enduring quality across Coimbatore and Tamil Nadu.',
+  },
+]
 
 export function WhyChooseSection() {
+  const sectionRef = useRef<HTMLElement>(null)
+  useSectionScrollReveal(sectionRef)
+
   return (
     <section
-      className="bg-[#F8F5EC] py-20 md:py-28 lg:py-32 text-[#211A12]"
-      aria-labelledby="premium-service-heading"
+      ref={sectionRef}
+      className="bg-[#F8F5EC] py-20 md:py-28 text-[#211A12]"
+      aria-labelledby="why-choose-heading"
     >
       <div className="rj-container">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Editorial Copy */}
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
+        <div
+          data-reveal-header
+          className="mx-auto max-w-2xl text-center will-change-transform"
+        >
+          <p className="mb-4 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.3em] text-[#9C762E]">
+            <span className="h-px w-8 bg-[#C5A15A]" />
+            The Rani Gold Covering Promise
+            <span className="h-px w-8 bg-[#C5A15A]" />
+          </p>
+          <h2
+            id="why-choose-heading"
+            className="font-serif text-4xl font-normal leading-tight text-[#211A12] sm:text-5xl"
           >
-            <p className="mb-4 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.3em] text-[#9C762E]">
-              <span className="h-px w-8 bg-[#C5A15A]" />
-              Premium Service
-            </p>
+            Why Families Choose{' '}
+            <span className="italic text-[#9C762E]">Rani Gold Covering</span>
+          </h2>
+        </div>
 
-            <h2
-              id="premium-service-heading"
-              className="font-serif text-4xl font-normal leading-tight text-[#211A12] sm:text-5xl"
-            >
-              Investment Grade{' '}
-              <span className="italic text-[#9C762E]">Gold &amp; Silver</span>
-            </h2>
-
-            <p className="mt-6 max-w-xl text-sm leading-[1.85] text-[#211A12]/80 sm:text-base">
-              Whether you have gold coins, silver bars, or investment-grade
-              precious metals, we offer premium rates for all your assets. Our
-              transparent evaluation process ensures you always get the best
-              value.
-            </p>
-
-            <div className="mt-8 grid grid-cols-2 gap-6 border-t border-[#C5A15A]/30 pt-7 sm:max-w-md">
-              <div>
-                <p className="font-serif text-2xl text-[#211A12]">Gold Bullion</p>
-                <p className="mt-1 text-xs uppercase tracking-[0.18em] text-[#9C762E]">
-                  Coins &amp; Certified Bars
-                </p>
-              </div>
-              <div>
-                <p className="font-serif text-2xl text-[#211A12]">Silver Bars</p>
-                <p className="mt-1 text-xs uppercase tracking-[0.18em] text-[#9C762E]">
-                  Premium Market Value
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-9">
-              <a
-                href="#contact"
-                className="group inline-flex items-center gap-2.5 bg-[#211A12] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#FFFDF7] transition-colors duration-300 hover:bg-[#9C762E]"
+        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {PROMISE_CARDS.map((item) => {
+            const Icon = item.icon
+            return (
+              <div
+                key={item.title}
+                data-reveal-card
+                className="group flex flex-col rounded-sm border border-[#C5A15A]/20 bg-[#FFFDF7] p-8 shadow-[0_12px_32px_-12px_rgba(33,26,18,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C5A15A]/55 hover:shadow-[0_22px_44px_-14px_rgba(33,26,18,0.2)] will-change-transform"
               >
-                Request Bullion Evaluation
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-            </div>
-          </motion.div>
-
-          {/* Luxury Bullion Photography */}
-          <motion.div
-            initial={{ opacity: 0, y: 26 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.85, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
-          >
-            <div className="border border-[#C5A15A]/35 bg-[#FFFDF7] p-3 sm:p-4">
-              <div className="aspect-[4/3] w-full overflow-hidden bg-[#211A12]">
-                <img
-                  src="/images/premium-bullion.jpg"
-                  alt="Luxury gold coins, gold bullion bars, and silver bars for investment-grade evaluation"
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-1000 ease-out hover:scale-[1.03]"
-                />
+                <div className="mb-6 flex h-11 w-11 items-center justify-center border border-[#C5A15A]/35 bg-[#F8F5EC] text-[#9C762E] transition-colors duration-300 group-hover:bg-[#C5A15A] group-hover:text-[#171512]">
+                  <Icon className="h-5 w-5 stroke-[1.5]" />
+                </div>
+                <h3 className="font-serif text-2xl font-normal text-[#211A12]">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#211A12]/72">
+                  {item.description}
+                </p>
               </div>
-              <div className="mt-3.5 flex items-center justify-between px-1 text-[11px] uppercase tracking-[0.22em] text-[#9C762E]">
-                <span>Gold Coins &amp; Bullion Bars</span>
-                <span>RJ GOLD &middot; Coimbatore</span>
-              </div>
-            </div>
-          </motion.div>
+            )
+          })}
         </div>
       </div>
     </section>

@@ -1,188 +1,147 @@
-import { motion } from 'framer-motion'
-import { ArrowUpRight, Check } from 'lucide-react'
+import { useRef } from 'react'
+import { ArrowUpRight } from 'lucide-react'
+import { useSectionScrollReveal } from '../hooks/useSectionScrollReveal'
 
-interface BuyingService {
-  code: string
+interface CollectionItem {
   title: string
-  description: string
-  highlights: string[]
+  edition: string
+  subtitle: string
   image: string
   alt: string
 }
 
-const BUYING_SERVICES: BuyingService[] = [
+const COLLECTIONS: CollectionItem[] = [
   {
-    code: '01',
-    title: 'Second Hand Gold Buyers',
-    description:
-      'We buy all types of used gold jewelry including chains, bangles, rings, earrings, and necklaces. Our experts evaluate each piece carefully using advanced testing equipment to ensure you get the best market price.',
-    highlights: [
-      'All types of gold jewelry accepted.',
-      '22K, 18K, 14K gold evaluation.',
-      'Instant purity testing.',
-      'Same-day cash payment.',
-    ],
-    image: '/images/brand-intro.jpg',
-    alt: 'Traditional gold chains, bangles, rings, and necklaces for second hand gold buying evaluation',
+    title: 'Bridal Necklaces',
+    edition: 'Gold & Covering',
+    subtitle: 'Statement chokers, layered bridal drapes, and ornate ruby-accented necklaces.',
+    image: '/images/cat-necklaces.jpg',
+    alt: 'Rani Gold Covering handcrafted bridal gold and covering necklaces',
   },
   {
-    code: '02',
-    title: 'Second Hand Silver Buyers',
-    description:
-      'Sell your silver jewelry, utensils, and artifacts at competitive market rates. We purchase all silver items regardless of their condition or design.',
-    highlights: [
-      'Silver jewelry & utensils.',
-      'Antique silver items.',
-      'Silver coins accepted.',
-      'Fair market pricing.',
-    ],
-    image: '/images/buy-silver.jpg',
-    alt: 'Silver utensils, silver jewellery, antique silver items, and silver coins',
+    title: 'Gold & Covering Chains',
+    edition: 'Gold & Covering',
+    subtitle: 'Refined daily-wear chains, mugappu styles, and classic braided links.',
+    image: '/images/cat-chains.jpg',
+    alt: 'Rani Gold Covering finely linked gold and covering chains',
   },
   {
-    code: '03',
-    title: 'Old Gold & Silver Buyers',
-    description:
-      'Convert your old, broken, or unused gold and silver items into instant cash. We accept items in any condition — damaged, broken, or outdated designs are welcome.',
-    highlights: [
-      'Broken jewelry accepted.',
-      'Outdated designs welcome.',
-      'No minimum quantity.',
-      'Best value guaranteed.',
-    ],
-    image: '/images/buy-old-gold.jpg',
-    alt: 'Old gold ornaments, broken jewellery, and unused precious metals ready for evaluation',
+    title: 'Carved Bangles & Kadas',
+    edition: 'Gold & Covering',
+    subtitle: 'Intricately carved floral bangles, bridal stacks, and antique-finish kadas.',
+    image: '/images/cat-bangles.jpg',
+    alt: 'Rani Gold Covering carved gold and covering bangles',
   },
   {
-    code: '04',
-    title: 'Pledged Gold & Silver Buyers',
-    description:
-      'Have gold or silver pledged at banks or finance companies? We help you release your pledged items by offering better rates and immediate cash settlement.',
-    highlights: [
-      'Release from banks/NBFCs.',
-      'Better than pledge rates.',
-      'Complete documentation.',
-      'Hassle-free process.',
-    ],
-    image: '/images/buy-pledged.jpg',
-    alt: 'Gold ornaments alongside formal financial evaluation documentation for pledged gold release',
+    title: 'Jhumkas & Earrings',
+    edition: 'Gold & Covering',
+    subtitle: 'Traditional South Indian jhumkas, pearl-drop chandbalis, and timeless studs.',
+    image: '/images/cat-earrings.jpg',
+    alt: 'Rani Gold Covering ornate gold and covering jhumka earrings',
   },
   {
-    code: '05',
-    title: 'Gold Coins & Bars Buyers',
-    description:
-      'Sell your gold coins and bars at premium rates. We accept gold bars and coins of all weights and certifications with proper documentation.',
-    highlights: [
-      'All weights accepted.',
-      'Certified & branded bars.',
-      'Investment gold coins.',
-      'Premium pricing.',
-    ],
-    image: '/images/buy-coins-bars.jpg',
-    alt: 'Premium gold bullion bars and investment gold coins for precious metal buying',
+    title: 'Sculpted Rings',
+    edition: 'Gold & Covering',
+    subtitle: 'Minimal everyday bands and statement sculpted rings for every occasion.',
+    image: '/images/cat-rings.jpg',
+    alt: 'Rani Gold Covering sculpted gold and covering rings',
+  },
+  {
+    title: 'Temple & Covering Sets',
+    edition: 'Signature Bridal',
+    subtitle: 'Heirloom Lakshmi harams, kasu malas, and complete bridal covering ensembles.',
+    image: '/images/cat-traditional.jpg',
+    alt: 'Rani Gold Covering South Indian temple gold and premium covering bridal sets',
   },
 ]
 
 export function FeaturedCollections() {
+  const sectionRef = useRef<HTMLElement>(null)
+  useSectionScrollReveal(sectionRef)
+
   return (
     <section
-      id="what-we-buy"
-      className="bg-[#FFFDF7] py-20 md:py-28 lg:py-32 text-[#211A12]"
-      aria-labelledby="what-we-buy-heading"
+      id="collections"
+      ref={sectionRef}
+      className="bg-[#FFFDF7] py-20 md:py-28 text-[#211A12]"
+      aria-labelledby="collections-heading"
     >
       <div className="rj-container">
         {/* Section Header */}
-        <div className="flex flex-col justify-between gap-6 border-b border-[#C5A15A]/25 pb-10 md:flex-row md:items-end">
+        <div
+          data-reveal-header
+          className="flex flex-col justify-between gap-6 border-b border-[#C5A15A]/25 pb-10 md:flex-row md:items-end will-change-transform"
+        >
           <div className="max-w-xl">
             <p className="mb-4 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.3em] text-[#9C762E]">
               <span className="h-px w-8 bg-[#C5A15A]" />
-              What We Buy
+              Signature Collections
             </p>
             <h2
-              id="what-we-buy-heading"
+              id="collections-heading"
               className="font-serif text-4xl font-normal leading-tight text-[#211A12] sm:text-5xl"
             >
-              Our Comprehensive{' '}
-              <span className="italic text-[#9C762E]">Services</span>
+              Gold &amp; Covering{' '}
+              <span className="italic text-[#9C762E]">Masterpieces</span>
             </h2>
           </div>
 
           <p className="max-w-sm text-sm leading-relaxed text-[#211A12]/70">
-            We purchase all types of gold and silver items at the best market
-            rates.
+            Explore six curated jewellery categories crafted in fine gold and
+            premium gold covering finishes for weddings, festivals, and daily
+            wear.
           </p>
         </div>
 
-        {/* Five Premium Buying Service Cards */}
-        <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-6">
-          {BUYING_SERVICES.map((service, idx) => {
-            // First 3 cards span 2 columns each (3-up on lg); last 2 cards span 3 columns each (2-up balanced row on lg)
-            const lgSpan = idx < 3 ? 'lg:col-span-2' : 'lg:col-span-3'
-            return (
-              <motion.article
-                key={service.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.7,
-                  delay: (idx % 3) * 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className={`group flex flex-col overflow-hidden rounded-sm border border-[#C5A15A]/20 bg-[#FFFDF7] shadow-[0_14px_36px_-12px_rgba(33,26,18,0.13)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C5A15A]/55 hover:shadow-[0_24px_48px_-14px_rgba(33,26,18,0.22)] ${lgSpan}`}
+        {/* 6 Elevated / Shadow Collection Cards */}
+        <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {COLLECTIONS.map((item) => (
+            <article
+              key={item.title}
+              data-reveal-card
+              className="group flex flex-col overflow-hidden rounded-sm border border-[#C5A15A]/20 bg-[#FFFDF7] shadow-[0_14px_36px_-12px_rgba(33,26,18,0.13)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C5A15A]/55 hover:shadow-[0_24px_48px_-14px_rgba(33,26,18,0.22)] will-change-transform"
+            >
+              <a
+                href={`https://wa.me/918300123982?text=${encodeURIComponent(
+                  `Hello Rani Gold Covering, I would like to explore your ${item.title} (Gold & Covering) collection.`,
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-1 flex-col focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C5A15A]"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#211A12]">
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#211A12]">
                   <img
-                    src={service.image}
-                    alt={service.alt}
+                    src={item.image}
+                    alt={item.alt}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171512]/50 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-40" />
-                  <span className="absolute top-4 left-4 bg-[#171512]/80 px-3 py-1 text-[10px] font-medium tracking-[0.24em] text-[#D4AF37] backdrop-blur-xs">
-                    {service.code}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171512]/55 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-40" />
+                  <span className="absolute top-4 left-4 bg-[#171512]/80 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.22em] text-[#D4AF37] backdrop-blur-xs">
+                    {item.edition}
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
-                    <h3 className="font-serif text-2xl font-normal text-[#211A12] sm:text-[1.7rem]">
-                      {service.title}
+                    <h3 className="font-serif text-2xl font-normal text-[#211A12] transition-colors group-hover:text-[#9C762E]">
+                      {item.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#211A12]/75">
-                      {service.description}
+                    <p className="mt-2 text-sm leading-relaxed text-[#211A12]/70">
+                      {item.subtitle}
                     </p>
-
-                    <ul className="mt-5 space-y-2 border-t border-[#C5A15A]/20 pt-5">
-                      {service.highlights.map((point) => (
-                        <li
-                          key={point}
-                          className="flex items-start gap-2.5 text-xs leading-relaxed text-[#211A12]/85 sm:text-[13px]"
-                        >
-                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9C762E]" />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-[#C5A15A]/20">
-                    <a
-                      href={`https://wa.me/919894873473?text=${encodeURIComponent(
-                        `Hello RJ GOLD, I would like an evaluation for ${service.title}.`,
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9C762E] transition-colors hover:text-[#211A12]"
-                    >
-                      Get Free Valuation
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
+                  <div className="mt-5 flex items-center justify-between border-t border-[#C5A15A]/20 pt-4">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9C762E]">
+                      Enquire on WhatsApp
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-[#9C762E] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                 </div>
-              </motion.article>
-            )
-          })}
+              </a>
+            </article>
+          ))}
         </div>
       </div>
     </section>

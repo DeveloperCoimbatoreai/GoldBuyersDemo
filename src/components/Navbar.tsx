@@ -3,9 +3,9 @@ import { Menu, Phone, X } from 'lucide-react'
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
-  { label: 'Services', href: '#services' },
-  { label: 'What We Buy', href: '#what-we-buy' },
-  { label: 'How It Works', href: '#how-it-works' },
+  { label: 'About Us', href: '#services' },
+  { label: 'Collections', href: '#collections' },
+  { label: 'Craftsmanship', href: '#craftsmanship' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -35,10 +35,10 @@ export function Navbar() {
         <a
           href="#home"
           className="group flex flex-col leading-none focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C5A15A]"
-          aria-label="RJ GOLD Home"
+          aria-label="Rani Gold Covering Home"
         >
-          <span className="font-serif text-2xl font-semibold tracking-[0.18em] sm:text-[1.65rem]">
-            RJ GOLD
+          <span className="font-serif text-xl font-semibold tracking-[0.14em] sm:text-[1.45rem]">
+            RANI GOLD COVERING
           </span>
           <span
             className={`mt-1 text-[9px] font-medium uppercase tracking-[0.34em] transition-colors ${
@@ -69,7 +69,7 @@ export function Navbar() {
         {/* Desktop Direct Phone CTA */}
         <div className="hidden lg:flex items-center">
           <a
-            href="tel:+919894873473"
+            href="tel:+918300123982"
             className={`inline-flex items-center gap-2 border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors duration-300 ${
               scrolled
                 ? 'border-[#C5A15A] text-[#211A12] hover:bg-[#211A12] hover:text-[#FFFDF7]'
@@ -77,7 +77,7 @@ export function Navbar() {
             }`}
           >
             <Phone className="h-3.5 w-3.5 text-[#C5A15A]" />
-            +91 98948 73473
+            +91 83001 23982
           </a>
         </div>
 
@@ -113,14 +113,14 @@ export function Navbar() {
             <div className="gold-hairline my-2" />
             <div className="grid grid-cols-2 gap-3 pt-1">
               <a
-                href="tel:+919894873473"
+                href="tel:+918300123982"
                 className="inline-flex items-center justify-center gap-2 bg-[#C5A15A] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#171512]"
               >
                 <Phone className="h-3.5 w-3.5" />
                 Call Now
               </a>
               <a
-                href="https://wa.me/919894873473"
+                href="https://wa.me/918300123982"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 border border-[#C5A15A]/60 px-4 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-[#FFFDF7]"

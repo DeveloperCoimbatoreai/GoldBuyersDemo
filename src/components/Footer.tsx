@@ -8,14 +8,14 @@ export function Footer() {
           {/* Brand Column */}
           <div className="md:col-span-5">
             <a href="#home" className="inline-block">
-              <span className="font-serif text-3xl font-semibold tracking-[0.18em] text-[#FFFDF7]">
-                RJ GOLD
+              <span className="font-serif text-2xl sm:text-3xl font-semibold tracking-[0.14em] text-[#FFFDF7]">
+                RANI GOLD COVERING
               </span>
             </a>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#F8F5EC]/65">
-              Trusted gold and silver buying services in Coimbatore, Tamil Nadu.
-              Certified XRF purity testing, accurate weighing, transparent
-              market rates, and instant payment.
+              Fine gold jewellery and premium gold covering collections in
+              Coimbatore, Tamil Nadu — crafted for weddings, celebrations, and
+              everyday elegance.
             </p>
           </div>
 
@@ -27,9 +27,9 @@ export function Footer() {
             <ul className="mt-5 space-y-3 text-sm">
               {[
                 { label: 'Home', href: '#home' },
-                { label: 'Our Services', href: '#services' },
-                { label: 'What We Buy', href: '#what-we-buy' },
-                { label: 'How It Works', href: '#how-it-works' },
+                { label: 'About Us', href: '#services' },
+                { label: 'Collections', href: '#collections' },
+                { label: 'Craftsmanship', href: '#craftsmanship' },
                 { label: 'Contact', href: '#contact' },
               ].map((link) => (
                 <li key={link.href}>
@@ -50,14 +50,14 @@ export function Footer() {
               Contact
             </h3>
             <div className="mt-5 space-y-2 text-sm text-[#F8F5EC]/75">
-              <p className="text-[#FFFDF7]">RJ GOLD</p>
+              <p className="text-[#FFFDF7]">Rani Gold Covering</p>
               <p>Coimbatore, Tamil Nadu</p>
               <p>
                 <a
-                  href="tel:+919894873473"
+                  href="tel:+918300123982"
                   className="transition-colors hover:text-[#D4AF37]"
                 >
-                  +91 98948 73473
+                  +91 83001 23982
                 </a>
               </p>
             </div>
@@ -80,7 +80,7 @@ export function Footer() {
               </a>
               <span className="text-[#C5A15A]/30">&middot;</span>
               <a
-                href="https://wa.me/919894873473"
+                href="https://wa.me/918300123982"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
@@ -93,9 +93,9 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#C5A15A]/15 pt-8 text-xs text-[#F8F5EC]/50 sm:flex-row">
-          <p>&copy; {year} RJ GOLD, Coimbatore. All rights reserved.</p>
+          <p>&copy; {year} Rani Gold Covering, Coimbatore. All rights reserved.</p>
           <p className="tracking-wider uppercase text-[10px] text-[#C5A15A]/70">
-            Gold &amp; Silver Buying Services &middot; Coimbatore
+            Fine Gold &amp; Premium Covering Jewellery
           </p>
         </div>
       </div>

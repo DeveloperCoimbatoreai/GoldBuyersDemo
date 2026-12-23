@@ -1,102 +1,160 @@
-import { motion } from 'framer-motion'
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-const PROCESS_STEPS = [
+gsap.registerPlugin(ScrollTrigger)
+
+const CRAFT_PILLARS = [
   {
     number: '01',
-    title: 'Visit Us',
-    description: 'Come to our office with your gold or silver items.',
+    tag: 'Signature Finish',
+    title: 'Authentic Gold Finish',
+    description:
+      'Rich, luminous gold tones across both fine gold ornaments and premium micro-plated covering pieces — finished to mirror the unmistakable warmth of heirloom gold.',
   },
   {
     number: '02',
-    title: 'Evaluation',
-    description: 'Our experts test purity and weigh your items.',
+    tag: 'Traditional Artistry',
+    title: 'South Indian Heritage Motifs',
+    description:
+      'Intricate temple, lotus, peacock, and filigree engravings inspired by enduring Coimbatore jewellery artistry, crafted with crisp symmetry.',
   },
   {
     number: '03',
-    title: 'Best Price',
-    description: 'Get a quote based on current market rates.',
+    tag: 'Wearable Engineering',
+    title: 'Comfort & Precision',
+    description:
+      'Balanced weight, smooth skin-friendly edges, and secure clasps engineered for effortless all-day bridal and festive wear.',
   },
   {
     number: '04',
-    title: 'Instant Cash',
-    description: 'Receive immediate payment — cash or transfer.',
+    tag: 'Boutique Curation',
+    title: 'Curated For Every Occasion',
+    description:
+      'From grand wedding harams and bridal covering sets to minimal everyday chains and earrings, tailored to every style and celebration.',
   },
 ]
 
+const STICKY_TOP_CLASSES = [
+  'top-[96px] md:top-[112px]',
+  'top-[128px] md:top-[146px]',
+  'top-[160px] md:top-[180px]',
+  'top-[192px] md:top-[214px]',
+]
+
 export function CraftsmanshipSection() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([])
+
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) return
+
+    const motionCtx = gsap.context(() => {
+      const cards = cardRefs.current.filter(Boolean) as HTMLDivElement[]
+
+      // As each lower card rides up over the card above it, gently scale & recess the upper card for layered deck depth
+      cards.forEach((card, idx) => {
+        const nextCard = cards[idx + 1]
+        if (!nextCard) return
+
+        gsap.to(card, {
+          scale: () => (window.innerWidth < 768 ? 0.96 : 0.94),
+          opacity: 0.72,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: nextCard,
+            start: 'top 78%',
+            end: 'top 24%',
+            scrub: 0.8,
+            invalidateOnRefresh: true,
+          },
+        })
+      })
+    }, sectionRef)
+
+    return () => {
+      motionCtx.revert()
+    }
+  }, [])
+
   return (
     <section
-      id="how-it-works"
-      className="bg-[#211A12] py-20 md:py-28 lg:py-32 text-[#F8F5EC]"
-      aria-labelledby="how-it-works-heading"
+      id="craftsmanship"
+      ref={sectionRef}
+      className="bg-[#211A12] py-20 md:py-28 text-[#F8F5EC]"
+      aria-labelledby="craftsmanship-heading"
     >
       <div className="rj-container">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Professional Evaluation Photography */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
-          >
-            <div className="border border-[#C5A15A]/30 bg-[#171512] p-3">
-              <div className="aspect-[4/5] w-full overflow-hidden">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left Column: Sticky Editorial Header & Macro Craftsmanship Photograph */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28">
+            <p className="mb-4 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.3em] text-[#C5A15A]">
+              <span className="h-px w-8 bg-[#C5A15A]" />
+              Signature Craftsmanship
+            </p>
+
+            <h2
+              id="craftsmanship-heading"
+              className="font-serif text-4xl font-normal leading-tight text-[#FFFDF7] sm:text-5xl"
+            >
+              Where Heritage Meets{' '}
+              <span className="italic text-[#D4AF37]">Pure Artistry</span>
+            </h2>
+
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-[#F8F5EC]/75 sm:text-base">
+              True elegance reveals itself up close — in the symmetry of every
+              motif, the richness of the gold finish, and the timeless grace of
+              every bridal and covering piece.
+            </p>
+
+            <div className="mt-8 rounded-sm border border-[#C5A15A]/30 bg-[#171512] p-3 shadow-[0_24px_54px_-18px_rgba(0,0,0,0.65)]">
+              <div className="aspect-[4/3] w-full overflow-hidden">
                 <img
-                  src="/images/process-evaluation.jpg"
-                  alt="Illustrative professional jewellery evaluation and weighing process"
+                  src="/images/craftsmanship.jpg"
+                  alt="Macro close-up of fine gold filigree and granulation craftsmanship at Rani Gold Covering"
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-1000 ease-out hover:scale-[1.03]"
                 />
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Four-Step Process Timeline */}
-          <div className="lg:col-span-7">
-            <p className="mb-4 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.3em] text-[#C5A15A]">
-              <span className="h-px w-8 bg-[#C5A15A]" />
-              How It Works
-            </p>
-
-            <h2
-              id="how-it-works-heading"
-              className="font-serif text-4xl font-normal leading-tight text-[#FFFDF7] sm:text-5xl"
-            >
-              Simple &amp;{' '}
-              <span className="italic text-[#D4AF37]">Transparent Process</span>
-            </h2>
-
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#F8F5EC]/75 sm:text-base">
-              Selling your gold and silver has never been easier.
-            </p>
-
-            <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
-              {PROCESS_STEPS.map((step, idx) => (
-                <motion.div
-                  key={step.number}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.65,
-                    delay: idx * 0.08,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="border-t border-[#C5A15A]/30 pt-5"
-                >
-                  <span className="text-[11px] font-medium tracking-[0.26em] text-[#C5A15A]">
-                    {step.number}
+          {/* Right Column: Stacking / Overlapping Layered Deck Cards */}
+          <div className="lg:col-span-7 flex flex-col gap-10 md:gap-14 pb-10">
+            {CRAFT_PILLARS.map((pillar, idx) => (
+              <div
+                key={pillar.number}
+                ref={(node) => {
+                  cardRefs.current[idx] = node
+                }}
+                style={{ zIndex: idx + 1 }}
+                className={`sticky ${STICKY_TOP_CLASSES[idx]} origin-top rounded-sm border border-[#C5A15A]/35 bg-[#19140E] p-7 sm:p-10 shadow-[0_-20px_48px_-14px_rgba(0,0,0,0.85),0_18px_40px_-14px_rgba(0,0,0,0.65)] will-change-transform`}
+              >
+                {/* Card Header Bar (remains visible when the next card rides up over it) */}
+                <div className="flex items-center justify-between border-b border-[#C5A15A]/20 pb-4">
+                  <span className="font-sans text-xs font-semibold tracking-[0.28em] text-[#D4AF37]">
+                    {pillar.number}
                   </span>
-                  <h3 className="mt-2 font-serif text-2xl font-normal text-[#FFFDF7]">
-                    {step.title}
+                  <span className="text-[10px] font-medium uppercase tracking-[0.26em] text-[#C5A15A]/80">
+                    {pillar.tag}
+                  </span>
+                </div>
+
+                {/* Card Body */}
+                <div className="pt-6 sm:pt-8">
+                  <h3 className="font-serif text-3xl font-normal leading-snug text-[#FFFDF7] sm:text-[2.15rem]">
+                    {pillar.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#F8F5EC]/70">
-                    {step.description}
+                  <p className="mt-4 max-w-xl text-sm leading-[1.85] text-[#F8F5EC]/78 sm:text-base">
+                    {pillar.description}
                   </p>
-                </motion.div>
-              ))}
-            </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
